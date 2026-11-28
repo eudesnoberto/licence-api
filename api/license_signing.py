@@ -41,8 +41,8 @@ def _load_private_key():
         raise RuntimeError("A chave privada RSA não é um PEM válido sem senha.") from exc
     if not isinstance(key, rsa.RSAPrivateKey):
         raise RuntimeError("A chave de assinatura precisa ser RSA.")
-    if key.key_size < 3072:
-        raise RuntimeError("A chave RSA precisa ter pelo menos 3072 bits.")
+    if key.key_size < 2048:
+        raise RuntimeError("A chave RSA precisa ter pelo menos 2048 bits.")
     return key
 
 

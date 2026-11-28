@@ -1,9 +1,10 @@
-"""Testes de fumaça somente leitura para MySQL/Aiven e assinatura RSA.
+"""Testes de fumaça somente leitura para MySQL local e assinatura RSA.
 
 Execute dentro da pasta api: python smoke_test_readonly.py
 Não chama init_db(), não executa /verify e não altera registros.
 """
 import sys
+import base64
 
 import config
 from db import _get_mysql_connection
@@ -13,14 +14,10 @@ from cryptography.hazmat.primitives.asymmetric import padding
 
 
 def main():
-    print("[1/3] Verificando configuração TLS...")
-    if not config.MYSQL_SSL_ENABLED or not config.MYSQL_SSL_VERIFY_IDENTITY:
-        raise RuntimeError("TLS e validação de identidade precisam estar habilitados.")
-    if not config.MYSQL_SSL_CA:
-        raise RuntimeError("MYSQL_SSL_CA não foi configurada.")
-    print("TLS habilitado; CA configurada.")
-
-    print("[2/3] Testando conexão Aiven com consultas somente leitura...")
+    print("[1/3] Conferindo MySQL local...")
+    if config.MYSQL_HOST not in {"127.0.0.1", "localhost", "::1"} or config.MYSQL_SSL_ENABLED:
+        raise RuntimeError("Configure o MySQL Docker local.")
+    print("[2/3] SELECT 1 e contagem de dispositivos...")
     conn = _get_mysql_connection()
     try:
         with conn.cursor() as cur:
@@ -29,7 +26,7 @@ def main():
                 raise RuntimeError("SELECT 1 retornou resultado inesperado.")
             cur.execute("SELECT COUNT(*) AS total FROM devices")
             total = cur.fetchone()["total"]
-        print(f"Conexão TLS OK. Registros em devices: {total} (nenhum registro foi alterado).")
+        print(f"Conexão local OK. Registros em devices: {total} (nenhum registro foi alterado).")
     finally:
         conn.close()
 

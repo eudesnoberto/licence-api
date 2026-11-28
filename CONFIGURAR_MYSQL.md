@@ -1,3 +1,5 @@
+> Atualização de infraestrutura. Este projeto usa MySQL 8.4 local em Docker. Consulte [RELATORIO_MIGRACAO_MYSQL_DOCKER.md](RELATORIO_MIGRACAO_MYSQL_DOCKER.md). As instruções de banco remoto abaixo são históricas.
+
 # 🗄️ Configuração MySQL - Banco Centralizado
 
 ## 🎯 Objetivo
@@ -53,7 +55,7 @@ MYSQL_HOST=SEU_HOST_AQUI
 MYSQL_PORT=3306
 MYSQL_DATABASE=SEU_DATABASE_AQUI
 MYSQL_USER=SEU_USUARIO_AQUI
-MYSQL_PASSWORD=SUA_SENHA_AQUI
+MYSQL_PASSWORD=CONFIGURE_LOCALMENTE
 ```
 
 ---

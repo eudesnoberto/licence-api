@@ -1,3 +1,5 @@
+> Atualização de infraestrutura. Este projeto usa MySQL 8.4 local em Docker. Consulte [RELATORIO_MIGRACAO_MYSQL_DOCKER.md](RELATORIO_MIGRACAO_MYSQL_DOCKER.md). As instruções de banco remoto abaixo são históricas.
+
 # 🚀 Guia: Deploy no Render.com (Gratuito)
 
 ## 📋 Pré-requisitos

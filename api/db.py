@@ -1,6 +1,7 @@
 from contextlib import contextmanager
 import hashlib
 import sqlite3
+import time
 import threading
 from pathlib import Path
 import os
@@ -33,26 +34,9 @@ def _hash_admin_password(raw: str) -> str:
 
 
 def _get_mysql_connection():
-    """Cria conexão MySQL com TLS e validação do certificado do servidor."""
+    """Cria conexão MySQL"""
     if not MYSQL_AVAILABLE:
         raise ImportError("pymysql não está instalado. Execute: pip install pymysql")
-
-    if not config.MYSQL_SSL_ENABLED:
-        raise RuntimeError(
-            "Conexão MySQL recusada: MYSQL_SSL_ENABLED deve permanecer true."
-        )
-
-    if not config.MYSQL_SSL_VERIFY_IDENTITY:
-        raise RuntimeError(
-            "Conexão MySQL recusada: MYSQL_SSL_VERIFY_IDENTITY deve permanecer true."
-        )
-
-    ssl_ca = config.MYSQL_SSL_CA
-    if not ssl_ca or not os.path.isfile(ssl_ca):
-        raise RuntimeError(
-            "Certificado CA do MySQL não encontrado. Configure MYSQL_SSL_CA "
-            "com o caminho do Secret File do certificado CA oficial do Aiven."
-        )
 
     return pymysql.connect(
         host=config.MYSQL_HOST,
@@ -60,13 +44,32 @@ def _get_mysql_connection():
         user=config.MYSQL_USER,
         password=config.MYSQL_PASSWORD,
         database=config.MYSQL_DATABASE,
-        charset="utf8mb4",
+        charset='utf8mb4',
         cursorclass=pymysql.cursors.DictCursor,
-        autocommit=False,
-        ssl_ca=ssl_ca,
-        ssl_verify_cert=True,
-        ssl_verify_identity=True,
+        connect_timeout=config.MYSQL_CONNECT_TIMEOUT,
+        read_timeout=30,
+        write_timeout=30,
+        ssl_disabled=not config.MYSQL_SSL_ENABLED,
+        autocommit=False
     )
+
+
+def wait_for_mysql():
+    """Aguarda uma consulta real antes de inicializar o esquema."""
+    deadline = time.monotonic() + config.MYSQL_STARTUP_TIMEOUT
+    while True:
+        try:
+            connection = _get_mysql_connection()
+            try:
+                with connection.cursor() as cursor:
+                    cursor.execute("SELECT 1")
+            finally:
+                connection.close()
+            return
+        except pymysql.OperationalError:
+            if time.monotonic() >= deadline:
+                raise RuntimeError("MySQL local indisponivel. Inicie o Docker Compose e confira o healthcheck.") from None
+            time.sleep(2)
 
 
 def _execute_mysql_query(conn, query: str, params=None):
@@ -107,6 +110,7 @@ def _initialize_db_schema() -> None:
         if not MYSQL_AVAILABLE:
             raise ImportError("MySQL configurado mas pymysql não está instalado. Execute: pip install pymysql")
         
+        wait_for_mysql()
         conn = _get_mysql_connection()
         cur = conn.cursor()
         
@@ -236,7 +240,7 @@ def _initialize_db_schema() -> None:
             result = cur.fetchone()
             count = result['count'] if result else 0
             
-            if count == 0:
+            if count == 0 and config.ADMIN_BOOTSTRAP_ENABLED:
                 default_user = getattr(config, "ADMIN_DEFAULT_USER", "admin")
                 default_pass = getattr(config, "ADMIN_DEFAULT_PASSWORD", "admin123")
                 cur.execute(
@@ -357,7 +361,7 @@ def _initialize_db_schema() -> None:
             # Usuário admin padrão (admin / admin123) se não existir nenhum usuário
             cur.execute("SELECT COUNT(1) FROM admin_users")
             (count,) = cur.fetchone()
-            if count == 0:
+            if count == 0 and config.ADMIN_BOOTSTRAP_ENABLED:
                 default_user = getattr(config, "ADMIN_DEFAULT_USER", "admin")
                 default_pass = getattr(config, "ADMIN_DEFAULT_PASSWORD", "admin123")
                 cur.execute(

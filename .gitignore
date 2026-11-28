@@ -75,3 +75,10 @@ cadastrar_tudo_render.py
 exportar_banco_local.py
 sincronizar_bancos.py
 sincronizar_automatico.py
+
+# Migracao e backups locais
+backups/
+*.sql
+*.sql.gz
+*.pem
+*.key

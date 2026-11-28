@@ -1,3 +1,5 @@
+> Atualização de infraestrutura. Este projeto usa MySQL 8.4 local em Docker. Consulte [RELATORIO_MIGRACAO_MYSQL_DOCKER.md](RELATORIO_MIGRACAO_MYSQL_DOCKER.md). As instruções de banco remoto abaixo são históricas.
+
 # 🔧 Configurar MySQL Remoto no Servidor Local
 
 ## ❌ Problema
@@ -30,7 +32,7 @@ MYSQL_HOST=108.179.252.54
 MYSQL_PORT=3306
 MYSQL_DATABASE=scpmtc84_api
 MYSQL_USER=scpmtc84_api
-MYSQL_PASSWORD=nQT-8gW%-qCY
+MYSQL_PASSWORD=CONFIGURE_LOCALMENTE
 
 # API Keys (configure suas credenciais)
 API_KEY=SUA_API_KEY_AQUI

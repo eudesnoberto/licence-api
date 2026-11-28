@@ -1,32 +1,35 @@
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
 # ---------------------------------------------------------------------------
 # Banco de dados
-# Suporta SQLite (local) ou MySQL (remoto)
+# MySQL local em Docker. O caminho SQLite é mantido para ferramentas legadas.
 # ---------------------------------------------------------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.getenv("DB_PATH", os.path.join(BASE_DIR, "license.db"))
 
-# Configuração MySQL (HostGator)
-DB_TYPE = os.getenv("DB_TYPE", "sqlite").lower()  # "sqlite" ou "mysql"
+# Configuração MySQL local
+DB_TYPE = os.getenv("DB_TYPE", "mysql").lower()  # "sqlite" ou "mysql"
 
 # MySQL Configuration
 # ⚠️ IMPORTANTE: Configure via variáveis de ambiente
 # Não use valores padrão com credenciais reais
-MYSQL_HOST = os.getenv("MYSQL_HOST", "")
-MYSQL_PORT = int(os.getenv("MYSQL_PORT", "3306"))
-MYSQL_DATABASE = os.getenv("MYSQL_DATABASE", "")
-MYSQL_USER = os.getenv("MYSQL_USER", "")
+MYSQL_HOST = os.getenv("MYSQL_HOST", "127.0.0.1")
+MYSQL_PORT = int(os.getenv("MYSQL_PORT", "3307"))
+MYSQL_DATABASE = os.getenv("MYSQL_DATABASE", "protecao")
+MYSQL_USER = os.getenv("MYSQL_USER", "protecao_user")
 MYSQL_PASSWORD = os.getenv("MYSQL_PASSWORD", "")
 
-# TLS obrigatório para MySQL remoto (Aiven). O caminho aponta para o Secret File
-# contendo o certificado CA oficial do provedor.
-MYSQL_SSL_ENABLED = os.getenv("MYSQL_SSL_ENABLED", "true").lower() == "true"
-MYSQL_SSL_VERIFY_IDENTITY = os.getenv("MYSQL_SSL_VERIFY_IDENTITY", "true").lower() == "true"
-MYSQL_SSL_CA = os.getenv("MYSQL_SSL_CA", "").strip()
+MYSQL_SSL_ENABLED = os.getenv("MYSQL_SSL_ENABLED", "false").lower() == "true"
+MYSQL_CONNECT_TIMEOUT = int(os.getenv("MYSQL_CONNECT_TIMEOUT", "3"))
+MYSQL_STARTUP_TIMEOUT = int(os.getenv("MYSQL_STARTUP_TIMEOUT", "120"))
+ADMIN_BOOTSTRAP_ENABLED = os.getenv("ADMIN_BOOTSTRAP_ENABLED", "true").lower() == "true"
+if DB_TYPE == "mysql" and MYSQL_HOST.lower() not in {"127.0.0.1", "localhost", "::1"}:
+    raise RuntimeError("Este projeto utiliza somente MySQL local. Revise MYSQL_HOST.")
+if MYSQL_SSL_ENABLED:
+    raise RuntimeError("O MySQL local deste projeto usa MYSQL_SSL_ENABLED=false.")
 
 # Connection string MySQL (para uso com pymysql)
 if DB_TYPE == "mysql":
@@ -37,17 +40,15 @@ else:
 # ---------------------------------------------------------------------------
 # Segurança / políticas
 # ---------------------------------------------------------------------------
-API_KEY = os.getenv("API_KEY", "")
-SHARED_SECRET = os.getenv("SHARED_SECRET", "")
+API_KEY = os.getenv("API_KEY", "").strip()
+SHARED_SECRET = os.getenv("SHARED_SECRET", "").strip()
 # MAX_TIME_SKEW: tolerância máxima de diferença de tempo entre cliente e servidor (em segundos)
 # Padrão: 4 horas (14400s) para permitir diferenças de fuso horário e relógios desincronizados
 # Em produção, pode ser reduzido para 300s (5 minutos) se necessário
 MAX_TIME_SKEW = int(os.getenv("MAX_TIME_SKEW", "14400"))
-# Clientes novos não usam segredo compartilhado no executável. Mantenha false durante a migração.
+# HMAC legado da requisição online; o cliente migrado usa TLS + API key.
+# Isto não desativa a assinatura RSA dos tokens offline.
 REQUIRE_SIGNATURE = os.getenv("REQUIRE_SIGNATURE", "false").lower() == "true"
-# Fallback legado: chave RSA PEM codificada em Base64. Prefira o Secret File.
-# Nunca versionar nem registrar o conteúdo desta chave.
-LICENSE_SIGNING_PRIVATE_KEY_B64 = os.getenv("LICENSE_SIGNING_PRIVATE_KEY_B64", "").strip()
 REQUIRE_API_KEY = os.getenv("REQUIRE_API_KEY", "true").lower() == "true"
 ALLOW_AUTO_PROVISION = os.getenv("ALLOW_AUTO_PROVISION", "false").lower() == "true"
 
@@ -116,8 +117,7 @@ OFFLINE_GRACE_PERIOD_DAYS = int(os.getenv("OFFLINE_GRACE_PERIOD_DAYS", "7"))  # 
 # O cliente tentará cada servidor até encontrar um que funcione
 # IMPORTANTE: A ordem importa - primeiro é o servidor principal
 LICENSE_SERVERS = [
-    "https://api.epr.app.br",
-    "https://licence-api-chei.onrender.com",
+    "https://mysqlpro.epr.app.br",
 ]
 
 # Permite sobrescrever via variável de ambiente (formato: URL1,URL2,URL3)
@@ -130,3 +130,6 @@ if servers_env:
 
 
 
+
+# Compatibilidade com o modulo RSA e o smoke test da branch atual.
+LICENSE_SIGNING_PRIVATE_KEY_B64 = os.getenv("LICENSE_SIGNING_PRIVATE_KEY_B64", "").strip()

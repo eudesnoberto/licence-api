@@ -37,11 +37,9 @@ if (-not (Test-Path ".env")) {
     Write-Host "       Para personalizar, crie um arquivo .env na pasta api/" -ForegroundColor Gray
 }
 
-# Inicia o servidor
-Write-Host ""
-Write-Host "[OK] Iniciando servidor Flask em http://localhost:5000" -ForegroundColor Green
-Write-Host "     Pressione Ctrl+C para parar" -ForegroundColor Gray
-Write-Host ""
-
+# A API depende de uma consulta real ao banco local.
+python ..\scripts\mysql_local.py up
+if ($LASTEXITCODE -ne 0) { throw "Docker/MySQL indisponivel." }
+python ..\scripts\mysql_local.py wait
+if ($LASTEXITCODE -ne 0) { throw "MySQL nao ficou pronto." }
 python app.py
-

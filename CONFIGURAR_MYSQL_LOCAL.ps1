@@ -1,3 +1,7 @@
+# Historico. Para o MySQL local atual execute:
+# .\api\.venv\Scripts\python.exe .\scripts\mysql_local.py up
+throw "Use scripts/mysql_local.py e compose.yaml. Configurador remoto arquivado."
+
 # Script para configurar MySQL remoto no servidor local
 # Execute: .\CONFIGURAR_MYSQL_LOCAL.ps1
 

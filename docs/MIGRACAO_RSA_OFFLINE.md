@@ -10,34 +10,33 @@ Esta branch prepara a emissão de tokens offline assinados com RSA-SHA256. O ser
 - A assinatura compartilhada da requisição foi desativada por padrão (`REQUIRE_SIGNATURE=false`) para permitir a transição de clientes antigos e novos.
 - A chave de API continua exigida por padrão (`REQUIRE_API_KEY=true`) e agora o cliente novo a envia no cabeçalho `X-API-Key`, não na URL.
 - Mantenha `SHARED_SECRET` configurado no ambiente da API: ele ainda é usado para assinar os tokens de autenticação do painel administrativo.
-- A conexão MySQL exige TLS com validação do certificado e da identidade do servidor. Nenhuma migração de schema é necessária para a assinatura RSA.
+- O MySQL local usa exclusivamente 127.0.0.1:3307. Os tokens offline continuam assinados com a chave RSA existente.
 
-## Configuração no Render e Aiven
+## MySQL Docker e chave existente
 
-1. Mantenha as variáveis atuais `DB_TYPE`, `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `MYSQL_USER` e `MYSQL_PASSWORD`.
-2. Mantenha `MYSQL_SSL_ENABLED=true` e `MYSQL_SSL_VERIFY_IDENTITY=true`.
-3. Baixe o certificado CA da conexão no painel do serviço MySQL da Aiven.
-4. No Render, cadastre o certificado como **Secret File**, por exemplo com o nome `aiven-ca.pem`.
-5. Configure `MYSQL_SSL_CA` com o caminho exato do Secret File mostrado pelo Render (por exemplo, `/etc/secrets/aiven-ca.pem`, se esse for o caminho exibido).
-6. Gere/guarde uma chave privada RSA PKCS#8 de pelo menos 3072 bits. A chave privada não deve ser adicionada ao Git.
-7. Em cada serviço que assina tokens, cadastre-a em **Secret Files** com o nome `license_signing_private.pem`. A API a lê de `/etc/secrets/license_signing_private.pem`.
-8. Para desenvolvimento local, defina `LICENSE_SIGNING_PRIVATE_KEY_FILE` com o caminho de um PEM de desenvolvimento. A variável Base64 antiga continua aceita como fallback temporário, mas não é necessária no Render.
-9. Mantenha `REQUIRE_API_KEY=true`, `API_KEY` e `SHARED_SECRET` configurados com os valores atuais.
-10. Defina `REQUIRE_SIGNATURE=false` durante a migração. Não habilite novamente sem primeiro migrar todos os clientes online.
+Consulte [o relatório da migração local](../RELATORIO_MIGRACAO_MYSQL_DOCKER.md).
+Configure DB_TYPE=mysql, MYSQL_HOST=127.0.0.1, MYSQL_PORT=3307 e
+MYSQL_SSL_ENABLED=false no api/.env. O banco utiliza o volume persistente
+do compose.yaml. A API HTTP usa 127.0.0.1:3399 e o túnel mysqlpro.epr.app.br.
 
-Sem a chave privada, a API continua respondendo às verificações online, mas não emite token offline. Isso evita emitir um token sem assinatura verificável.
+Preserve API_KEY, SHARED_SECRET e a chave RSA atual. O arquivo PEM existente
+pode ser indicado em LICENSE_SIGNING_PRIVATE_KEY_FILE. A configuração
+LICENSE_SIGNING_PRIVATE_KEY_B64 existente continua sendo aceita. A chave
+privada deve ficar somente no servidor.
 
-## Teste seguro usando o mesmo banco
+A variável REQUIRE_SIGNATURE controla a assinatura legada da requisição
+online. A emissão e a validação RSA dos tokens offline continuam obrigatórias
+para o cliente atual.
 
-O script `api/smoke_test_readonly.py` faz apenas:
-- validação da configuração TLS;
-- conexão TLS à Aiven;
-- consultas `SELECT 1` e `SELECT COUNT(*) FROM devices`;
-- criação e verificação local de uma assinatura RSA de teste.
+## Teste de leitura
 
-Execute dentro da pasta `api` com `python smoke_test_readonly.py`. O script não chama `init_db()`, não chama o endpoint `/verify`, não insere/atualiza/exclui dados e não exibe IDs de licença.
+Execute api/smoke_test_readonly.py com o Python da API. A ferramenta confere
+a conexão local, executa SELECT 1 e uma contagem de dispositivos, e verifica
+uma assinatura RSA em memória. Nenhum ID, credencial ou token é impresso.
 
-**Atenção:** não use o endpoint `/verify` com a licença real como primeiro teste. Esse endpoint atualiza métricas de acesso e grava logs; dependendo da detecção de clones, também pode bloquear um dispositivo. O teste completo de emissão de token pelo endpoint deve ser feito depois de preparar um fluxo isolado e controlado.
+A validação completa está em scripts/validar_mysql_local.py. Ela cria um
+banco separado e utiliza contas e IDs de teste. A rota /verify atualiza
+métricas e logs, portanto as licenças reais ficam fora desses testes.
 
 ## Política offline escolhida
 

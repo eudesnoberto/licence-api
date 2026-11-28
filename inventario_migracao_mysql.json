@@ -1,0 +1,1195 @@
+{
+  "backup": "protecao_backup_mysql_docker_20261128_141222",
+  "original_files": [
+    {
+      "path": ".gitignore",
+      "size": 874,
+      "sha256": "06766cd744e4de029c322310aa7c40cb74f4a818a70b7e65070775340dd9549b"
+    },
+    {
+      "path": ".python-version",
+      "size": 12,
+      "sha256": "a5155b5fc109e04a1ea6477dcf1b78099510be6088547b1f91e905ae0e1ed745"
+    },
+    {
+      "path": "adicionar_email_usuario.py",
+      "size": 5051,
+      "sha256": "236cbcdfd1fd6a8590a6a23c6b48a4017d4bc7330094d2e64771e5f773c53e7e"
+    },
+    {
+      "path": "ADICIONAR_VARIAVEIS_KOYEB.md",
+      "size": 2687,
+      "sha256": "f0d2b7fca7cb6c5a290a402477b86d5a96d165c03a3a71d0991bd5b80237e7bf"
+    },
+    {
+      "path": "AGENDAR_SINCRONIZACAO.ps1",
+      "size": 1165,
+      "sha256": "47a5dd5e53f1b5cdae04aa19f2e811340d3c9a2a25808c97a1ee865d50f2f3bd"
+    },
+    {
+      "path": "ANALISE_SISTEMA_LICENCA.md",
+      "size": 16805,
+      "sha256": "7b0a930638f2beebf24cc6b4e2acdf26c2ed2f4d9cdd5d4f8944f6f514214887"
+    },
+    {
+      "path": "atualizar_licenca_sergio.py",
+      "size": 5383,
+      "sha256": "c735fc43d7090d9a63c4528c7d2f702b8078be78d7798d24936301b75df2cb93"
+    },
+    {
+      "path": "ATUALIZAR_UPTIMEROBOT.md",
+      "size": 2006,
+      "sha256": "ba3a774c48be1bc6e0645fb6d720ddf7de35f40924a634f22749c20e6f346cb9"
+    },
+    {
+      "path": "CODIGO_PARA_COPIAR.ahk",
+      "size": 4201,
+      "sha256": "46129aeca50704893c63e96a8b523b6abb74e4d3eb282ac09c2ca0e4ecbfa6eb"
+    },
+    {
+      "path": "COMANDOS_GIT.md",
+      "size": 1876,
+      "sha256": "e16f16f7c4317e48c7a99bd95c4d06232dff0818430ae930f15c1c9a36e8ec45"
+    },
+    {
+      "path": "COMO_CONFIGURAR_CREDENCIAIS.md",
+      "size": 3304,
+      "sha256": "1440334c88bcaf5124a1cbea2a6d678fa61f6fd26a4a600db7c37611565abc9a"
+    },
+    {
+      "path": "COMO_COPIAR_DEVICE_ID.txt",
+      "size": 1634,
+      "sha256": "ba6803f9fbe3075cf794b05d36036072d077ec13f20b82e738b357b5f65b64b6"
+    },
+    {
+      "path": "COMO_OBTER_DEVICE_ID.txt",
+      "size": 2486,
+      "sha256": "61a08398e0c7c13954f075749f0c14c12216a8ddddd834ca1b274cc996356a16"
+    },
+    {
+      "path": "config.ini.example",
+      "size": 23,
+      "sha256": "a0d6d936bfba4dbb7e3842af0b14bdbdfd0148372154f0a3afe1b568bd90ba12"
+    },
+    {
+      "path": "CONFIGURACAO_PRODUCAO.md",
+      "size": 2776,
+      "sha256": "f06e5f096d6efe3efe6cf74f69b0ae310b85d15d805c47f4d0cf2527ce0938fe"
+    },
+    {
+      "path": "CONFIGURAR_ENV_REDUNDANCIA.md",
+      "size": 3566,
+      "sha256": "329ddb2fa189fb0d6bd05a0a94994804fd9f9631495feb94e5b3ce36892ddb72"
+    },
+    {
+      "path": "CONFIGURAR_KOYEB.md",
+      "size": 5621,
+      "sha256": "ba083a55845a2a63b081615753ae25e114a2619d7ea95c213f62fdebd4d418fc"
+    },
+    {
+      "path": "CONFIGURAR_MYSQL.md",
+      "size": 4865,
+      "sha256": "c4dcfd21a746505cd17f8c55c49f57e6834fbcf45e6d640880e533a066dbee03"
+    },
+    {
+      "path": "CONFIGURAR_MYSQL_LOCAL.md",
+      "size": 3256,
+      "sha256": "d946664ea39e576e3e38519f7909199c64e5b3d14740fc51c584d94632ac7bf7"
+    },
+    {
+      "path": "CONFIGURAR_MYSQL_LOCAL.ps1",
+      "size": 5267,
+      "sha256": "4436e800f66929be2c037dca33dfd2507edacb4676523691d0965f2289a8d755"
+    },
+    {
+      "path": "CONFIGURAR_NOVO_SERVIDOR_RENDER.md",
+      "size": 4020,
+      "sha256": "0ed6062fe428f63763397dd518bfea35f63226f94f83fffc513361783500716c"
+    },
+    {
+      "path": "CONFIGURAR_PING_KOYEB.md",
+      "size": 4524,
+      "sha256": "5e8c7848bc5d1d5afa11e2050c1052a134e4e5d5013c598b1a2a7e39a3eee461"
+    },
+    {
+      "path": "CONFIGURAR_UPTIMEROBOT.md",
+      "size": 3468,
+      "sha256": "6aed4f879fac867fec3d018a4ec130c0189f244ef56c978a31c5989ff476d4c4"
+    },
+    {
+      "path": "CORRECAO_IMPORTACAO_KOYEB.md",
+      "size": 1625,
+      "sha256": "6ac20d9857ad91a3f2ca508f43c826c28d1d0459f706d611681505921af26556"
+    },
+    {
+      "path": "CORRECAO_OFFLINE.md",
+      "size": 4467,
+      "sha256": "cc7c21cc2df5f9bd1544399030b832655edcdcc0a3529eb5f51422a091c5b8c5"
+    },
+    {
+      "path": "CORRIGIR_BUILD_KOYEB.md",
+      "size": 2490,
+      "sha256": "80e35bc74ba3b64025e7e6c0d6331fb7746b607e4fc71e5de774de5dd3c667cb"
+    },
+    {
+      "path": "corrigir_created_by_sergio.py",
+      "size": 2283,
+      "sha256": "9ac7ee39f821162cf5b6c7d6e1619dd32d87acb3873cdf470025b8646775120d"
+    },
+    {
+      "path": "corrigir_via_update.py",
+      "size": 3238,
+      "sha256": "5a2b42c6d69dda7e4052a1c147b4a600c40565d062bdd03b39888184bb591b2d"
+    },
+    {
+      "path": "criar_tabelas_mysql.py",
+      "size": 8739,
+      "sha256": "9541a77388a5f518179d1fa61c26b44731c6f5b086360869873c5c0e8b2202f9"
+    },
+    {
+      "path": "DEBUG_SHA256.md",
+      "size": 1730,
+      "sha256": "a53991606803fad1ac02d119f8b405f399827356de6508c43e53d4d7d8b84450"
+    },
+    {
+      "path": "DEPLOY_RENDER_ATUALIZADO.md",
+      "size": 3811,
+      "sha256": "37090b7acb7d2dbf5ffceeee272741f719f8e189b50517a7b6781b32d1e304b1"
+    },
+    {
+      "path": "DIAGNOSTICO_ERRO_AHK.md",
+      "size": 2706,
+      "sha256": "25853cd946408ede7fba3c538bb3fe9d4cd267ff27da94711ab9db05bfe14d04"
+    },
+    {
+      "path": "DIFERENCA_ENTRE_VERSOES_AHK.md",
+      "size": 2898,
+      "sha256": "24f670c68b184ae9e137fa514d98e7f6bed6fe1d9c6a325535dafeb9e742cc0c"
+    },
+    {
+      "path": "Dockerfile",
+      "size": 532,
+      "sha256": "83786bb9f5f4b951124ab3a3ecc63b32425024a08613a880b7c028cbc48af269"
+    },
+    {
+      "path": "env.example",
+      "size": 771,
+      "sha256": "e1722b3f8c2e8a2a886e4db2e499f0ac68f8664f0d1c1f5c2e1122e9c05eca1b"
+    },
+    {
+      "path": "EXEMPLO_URLS_SERVIDORES.ahk",
+      "size": 2458,
+      "sha256": "082411eb2c315c65dbdea4b1d4fa917e77b91cdab3728ef4455e81a8a4940a72"
+    },
+    {
+      "path": "EXPLICACAO_BANCO_DADOS.md",
+      "size": 4210,
+      "sha256": "618e20174d49745db27ee805545f6c2f5e0b5d2dac66c229008931de948a4a5a"
+    },
+    {
+      "path": "favico.png",
+      "size": 66722,
+      "sha256": "cf804695d984dd30ea8e821f19cacdd3990e64a2e07f3c4aca29db6807230b76"
+    },
+    {
+      "path": "fly.toml",
+      "size": 840,
+      "sha256": "b6ebe654252037b52dd5f742a40a85ce4d97dc2b21a37da4cd080b3ebed032b3"
+    },
+    {
+      "path": "gerar_credenciais.ps1",
+      "size": 2843,
+      "sha256": "1195b884bd59886af8f1b0d7a7f3fa1562f7212b6fef726ef08865da0bbfc670"
+    },
+    {
+      "path": "GUIA_COMPLETO_DEVICE_ID.md",
+      "size": 7026,
+      "sha256": "344ba0712e88cd3cbc636df86e5e30c84953c25709b26022fb365a0b20862989"
+    },
+    {
+      "path": "GUIA_CRIAR_MULTIPLOS_SERVIDORES.md",
+      "size": 9306,
+      "sha256": "b844d3b03d13bdf3dadba7cfe4384424bbd7641ce5990b22b3902d2083742f28"
+    },
+    {
+      "path": "GUIA_DEPLOY_MYSQL.md",
+      "size": 3510,
+      "sha256": "41570dbac63b0dfde7c8f4387c8821dd508d5df17882069d4e79d530933e5a37"
+    },
+    {
+      "path": "GUIA_DEPLOY_RAILWAY.md",
+      "size": 3142,
+      "sha256": "3f509f287253039485cd1a146038e3cc9645a0403451576787659b002839e106"
+    },
+    {
+      "path": "GUIA_DEPLOY_RENDER.md",
+      "size": 6853,
+      "sha256": "e2bb15ac1c5e541f34569567cb4f3bd275b73d5dbcf86362a56d5334bbfbb5b0"
+    },
+    {
+      "path": "GUIA_HOSPEDAGEM_GRATUITA.md",
+      "size": 4462,
+      "sha256": "ad21f1516b90a87eac5d9eed9fef680016fc3dc5888f75a8a58d2bd768ac2045"
+    },
+    {
+      "path": "GUIA_IMPORTACAO_USUARIOS_LICENCAS.md",
+      "size": 3827,
+      "sha256": "acb716b9560ce69799963f11e8c5c9c0c1276bab167ed8aa3633323e46ee5af5"
+    },
+    {
+      "path": "GUIA_PUBLICACAO_CLOUDFLARE.md",
+      "size": 10423,
+      "sha256": "b988968f5a16869ede7814d62d355ff185b0406a888577d327320f01eba8a2df"
+    },
+    {
+      "path": "GUIA_RAPIDO.md",
+      "size": 2570,
+      "sha256": "ec53fc2f9c5710382db60ee7deb8bba38f040f5a8043aa60fc05db6a67ee5e99"
+    },
+    {
+      "path": "GUIA_RAPIDO_INTEGRACAO.md",
+      "size": 7122,
+      "sha256": "31ba6b8470c69f7cad789ecdc98982dca0758893089e84cfb90f013a1ba3ae7e"
+    },
+    {
+      "path": "GUIA_REDUNDANCIA_COMPLETA.md",
+      "size": 6191,
+      "sha256": "2c2b79b258c1add30aae778a4ea2d47f65a5629e972d542e4d60ea83c7f3789d"
+    },
+    {
+      "path": "GUIA_REDUNDANCIA_DB.md",
+      "size": 5549,
+      "sha256": "623f405a4077a784f2ac64c39eaab1fbdffc3256a27b105f65d8f0ffe4ad0bbc"
+    },
+    {
+      "path": "img0.jpg",
+      "size": 187673,
+      "sha256": "4a2941b0ed8adc89488b4a1bc5f5b72b1f0cea46d5e87f0793d073fc6e6d1986"
+    },
+    {
+      "path": "importar_para_koyeb.py",
+      "size": 10496,
+      "sha256": "f6bb00211f7ccfe94a542de741f9b3afbbff181817538d6bfb75e1d1b1b66dfc"
+    },
+    {
+      "path": "importar_para_render.py",
+      "size": 15803,
+      "sha256": "2cb04bcb9481590474e6529962707402608fe2f09f28bffcbdd0225baaf214e6"
+    },
+    {
+      "path": "iniciar-backend.ps1",
+      "size": 1564,
+      "sha256": "77b12a994264d8a7e890a3a4c0068eba68023da06148c6e7d60b287452d1201d"
+    },
+    {
+      "path": "iniciar-frontend.ps1",
+      "size": 1362,
+      "sha256": "89b6d0f47ee683365bdde9e5b7e13df899f80325ad73a6a9e1d43a1428bd07d0"
+    },
+    {
+      "path": "iniciar-tudo.ps1",
+      "size": 1201,
+      "sha256": "6df545a38756f68030823844488364214da467766ddc099f383d66ece6baec9d"
+    },
+    {
+      "path": "INSTALAR.ps1",
+      "size": 4042,
+      "sha256": "781caee00881a606a2fed7f376fa79a0166e78c9107c7e37af7dd9a908e61e62"
+    },
+    {
+      "path": "INSTALAR_FFMPEG.ps1",
+      "size": 2943,
+      "sha256": "a9d72f638746ce2f60d417b779a4d3f50602b4ef3952d424b5657501b3f55c9f"
+    },
+    {
+      "path": "INSTRUCOES_RAPIDAS.txt",
+      "size": 1940,
+      "sha256": "83f961c1f582ec6f2212ae5e11564056c1117bb3ac6e213d4bbefefe07d4f298"
+    },
+    {
+      "path": "keep_alive.py",
+      "size": 2217,
+      "sha256": "c7a73d95907e5b81eb0d269de8d0ab8b215d474c849226a0cdf825bf0e4eb8ec"
+    },
+    {
+      "path": "koyeb.toml",
+      "size": 491,
+      "sha256": "b71d421e9566a0a165b1f411b115ed85093a076e0c3ac7dc1a0931a67f1b9f56"
+    },
+    {
+      "path": "LIMPAR_CREDENCIAIS_GIT.ps1",
+      "size": 4767,
+      "sha256": "0472f46c91ac8d036124bd23a7f5c587e2141a817819288de12962aee5f88177"
+    },
+    {
+      "path": "LIMPAR_HISTORICO_GIT.md",
+      "size": 2782,
+      "sha256": "5703668c7e2343ec0f6c5560d1b8830dff5f9956ba38eddf407be9a718b3020a"
+    },
+    {
+      "path": "mg1.jpg",
+      "size": 171997,
+      "sha256": "fbea8a354bc18329bc4828a0f29181c7387cee79775894a1805096c22401f631"
+    },
+    {
+      "path": "mg2.jpg",
+      "size": 223475,
+      "sha256": "742e922152f4934fa25fa8eb75c2c6cb44380ac23b29f5d180a015f6cc127784"
+    },
+    {
+      "path": "migrar_sqlite_para_mysql.py",
+      "size": 4975,
+      "sha256": "47db4c029911a51f7d76253c65f5c3faee335008ed5e0efca5bdd39a850db10e"
+    },
+    {
+      "path": "otimizar_imagens.py",
+      "size": 6651,
+      "sha256": "b272c2bf4a90840bbe25723cc7d4667ef6c2978dbed38b5b00c50fca66dfb866"
+    },
+    {
+      "path": "otimizar_videos.py",
+      "size": 8675,
+      "sha256": "ee736a93d8668b241ed7f55a2c46522b3aad13e5b91b20485ebe39d722b635d4"
+    },
+    {
+      "path": "PASSO_A_PASSO_GITHUB_RENDER.md",
+      "size": 7109,
+      "sha256": "b36dd1cecd085c6f897e8709f8469388fa4ef17269b4f83f3cd7d94f3967b68e"
+    },
+    {
+      "path": "PASSO_A_PASSO_RESOLVER_ERRO.txt",
+      "size": 2091,
+      "sha256": "53ef5a187166334128d0d52997bbac5d0e9dd312c75bf3a4fb4d55ac6c494b03"
+    },
+    {
+      "path": "Procfile",
+      "size": 82,
+      "sha256": "8b9063da5abd14c91db05098cd4a7487dff496485b347196f9cfac3729f8a7e8"
+    },
+    {
+      "path": "PUBLICAR_AGORA.md",
+      "size": 4486,
+      "sha256": "c61d683290dd8245884480d942ec5e6a328d97101b10e95bdf10922c7e8d880d"
+    },
+    {
+      "path": "PUBLICAR_CLOUDFLARE.ps1",
+      "size": 5285,
+      "sha256": "e66584bcea1d5a5c373b858022b26e5e17dd07d7247399fc82bf89661329d5ab"
+    },
+    {
+      "path": "QUAL_CODIGO_AHK_USAR.md",
+      "size": 4467,
+      "sha256": "f40b282b47b36e2efedb4f65f15a79eafb9bc2e4e2bb2548f1528b8cf690ebd0"
+    },
+    {
+      "path": "README.md",
+      "size": 10195,
+      "sha256": "ecf9680cff71e80905c5de0e0ddf9e0bb06f55da9cf9a42564f21752fa971857"
+    },
+    {
+      "path": "README_GITHUB.md",
+      "size": 1189,
+      "sha256": "6b315d2365c64ed60627dbeb304185dc67f52d2beb6a80f6a3d36a28267c1791"
+    },
+    {
+      "path": "REINICIAR_SERVIDOR.md",
+      "size": 1416,
+      "sha256": "a83906bb352b1a13f8faaaabe5e190fd78b2545389716f815c068f001245f45d"
+    },
+    {
+      "path": "REINICIAR_SERVIDOR_AGORA.md",
+      "size": 1154,
+      "sha256": "03c1a55638dff3a239702cc16cc6cd199f94a256c882e755a51350ad57057373"
+    },
+    {
+      "path": "REINICIAR_SERVIDOR_MYSQL.md",
+      "size": 1593,
+      "sha256": "eb8580645b0adedf7bd2918a784bc9ad00190a5f8a10ea70bbf9a8e765faecf8"
+    },
+    {
+      "path": "render.yaml",
+      "size": 759,
+      "sha256": "4484b5ebe8c08431650924458185fee8e4b1346324f47ffdaee89b8919d3f665"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 109,
+      "sha256": "c46414cdd460c3a1bf8a16ec14e1a3fd0a92d50bbc9244339490d11d7756710e"
+    },
+    {
+      "path": "RESUMO_CORRECOES_PERFIL.md",
+      "size": 2728,
+      "sha256": "0eae67e3df7317a4131185b7be3affbb4b7e90a325222a8461510d3bd55d8671"
+    },
+    {
+      "path": "RESUMO_CORRIGIR_SERGIO.md",
+      "size": 1637,
+      "sha256": "a6a7afd6f59727353c195373d4e97c2dccff5925f2779b351369595de078da3e"
+    },
+    {
+      "path": "RESUMO_CREDENCIAIS.txt",
+      "size": 1852,
+      "sha256": "4ba760f041b947d78206fbd08d7a62852cd6e945cd5f7ed154275114d1f69c14"
+    },
+    {
+      "path": "RESUMO_CREDENCIAIS_REMOVIDAS.md",
+      "size": 3023,
+      "sha256": "47fa4908e17dd3c175db07c0c0ff5ca6ef1f3f81d68214ef76fd9080201f5859"
+    },
+    {
+      "path": "RESUMO_CRIAR_SERVIDORES.md",
+      "size": 2441,
+      "sha256": "19ba6d27c2bc4af9f4b035ba94f0bc38e341f40a66e60166c5b80e6574d7cab4"
+    },
+    {
+      "path": "RESUMO_HOSPEDAGEM_REDUNDANCIA.md",
+      "size": 2901,
+      "sha256": "c6287f44a5180028daa7036f6583defa6fbe0f8d7c3e9dcd90202ab68723eedd"
+    },
+    {
+      "path": "RESUMO_OTIMIZACAO_IMAGENS.md",
+      "size": 2337,
+      "sha256": "a1dadcb14d46887b924c05964eaf490a0b57de3a617b0955b197f68fb55b84fc"
+    },
+    {
+      "path": "RESUMO_OTIMIZACAO_VIDEOS.md",
+      "size": 2785,
+      "sha256": "42c09dba5bb9c603552a0b1a4aff4b16a768dc82b7d897c8ee390dd822404255"
+    },
+    {
+      "path": "RESUMO_PUBLICACAO.txt",
+      "size": 3255,
+      "sha256": "0d0fd0ed7ac8ead67d54c46e22025d6f9629cdd4cf7e1ef6a1b1dba8d7f2054b"
+    },
+    {
+      "path": "RESUMO_REDUNDANCIA_KOYEB.md",
+      "size": 4002,
+      "sha256": "db55495054f24d41bea1e2fefea89ff243b66938df6fa8d334984895e126eadf"
+    },
+    {
+      "path": "RESUMO_SINCRONIZACAO.md",
+      "size": 1233,
+      "sha256": "7082c0d86ba672420273f5d4f0d59cfa027422f802ee74c4656228268813a50e"
+    },
+    {
+      "path": "SINCRONIZAR_BANCO_LOCAL_RENDER.md",
+      "size": 4151,
+      "sha256": "f403ab210ddb6a95bbd155bc56694adfceff865c4416100d82f748447236a18a"
+    },
+    {
+      "path": "SOLUCAO_BANCO_PERSISTENTE.md",
+      "size": 2928,
+      "sha256": "153c0b0c3f4b9e855ea1c5af84034fa5e752dbb9e0b7d8ec73b28162e27dc41e"
+    },
+    {
+      "path": "SOLUCAO_COMPLETA.ahk",
+      "size": 21805,
+      "sha256": "5a58a7417a36546c3c79ed6073f721562ae4affe544f1db762dbe0af34bc701c"
+    },
+    {
+      "path": "SOLUCAO_COM_REDUNDANCIA.ahk",
+      "size": 30615,
+      "sha256": "a524b227eb534aeccc953ee95b06eb746962af4950894d2069f2f3d78775e625"
+    },
+    {
+      "path": "SOLUCAO_COM_REDUNDANCIA_SEM_VERIFICACAO_INTERNET.ahk",
+      "size": 29056,
+      "sha256": "719bf9158c9a224002598eaffddc15712f1d89a141b3027828a2a50270ca9785"
+    },
+    {
+      "path": "SOLUCAO_ERRO_APOS_CADASTRO.md",
+      "size": 3309,
+      "sha256": "f7383cac1c86acd92a7effda519c329766ed38920a23d8d8dac3be7ae038f93d"
+    },
+    {
+      "path": "SOLUCAO_ERRO_BUILD_KOYEB.md",
+      "size": 2670,
+      "sha256": "cf78b9916984b428b66d9549b0926adf7619b385550cad1c17e3fee51a976070"
+    },
+    {
+      "path": "SOLUCAO_ERRO_DEPLOY_RENDER.md",
+      "size": 3584,
+      "sha256": "2a18e7b015d74e18ea4f341d0aff25f7784fff66b99c7fa67e24cbc66429a1db"
+    },
+    {
+      "path": "SOLUCAO_ERRO_LICENCA.md",
+      "size": 3658,
+      "sha256": "6657c2e6166fe42d6bd3360fd526f19c82e8f6bd60be27f0a3e84a22e6cff421"
+    },
+    {
+      "path": "SOLUCAO_ERRO_PERMISSAO.txt",
+      "size": 2608,
+      "sha256": "9a16c5978b2d9d3444a8ddf5ca1b907bd8e873711e7acb5d0335bcc09abbed9f"
+    },
+    {
+      "path": "SOLUCAO_KEEP_ALIVE_RENDER.md",
+      "size": 4219,
+      "sha256": "02ab112bc2df3f9f634540c35a4ad5f508d63c4ce3bc285454426e59a1f47eb7"
+    },
+    {
+      "path": "SOLUCAO_LOGIN_RENDER.md",
+      "size": 2906,
+      "sha256": "81d35fcf5e64f8ed842d97aafdb42e165b495426106b841d55473ecd82120859"
+    },
+    {
+      "path": "SOLUCAO_RAPIDA_LIMPAR_GIT.md",
+      "size": 2276,
+      "sha256": "1e19df7e08cf2197039718a9f604fb192b7e99b888560209591275a9de83c468"
+    },
+    {
+      "path": "STATUS_MYSQL.md",
+      "size": 2477,
+      "sha256": "f3c093f3fe2e89bc6f22b4c392e54c46e6be6a20ec1c1fdb26cad4fa7fe3be5b"
+    },
+    {
+      "path": "STATUS_SERVIDORES.md",
+      "size": 2892,
+      "sha256": "4e43269ad39635a6d09092857550c6e79921855d27dfa1eddcfd7ecd537c6b36"
+    },
+    {
+      "path": "SUBIR_PARA_GITHUB.ps1",
+      "size": 4682,
+      "sha256": "41feb2d2dfb2990b92affc68250eccd102b3c825866999ee828336cb5d259f5c"
+    },
+    {
+      "path": "testar_login_render.py",
+      "size": 1151,
+      "sha256": "c23198f1e6d762654017f332966ba7b24cd9ebeeb40b3f10d0d58fa1621fa736"
+    },
+    {
+      "path": "testar_mysql.py",
+      "size": 2145,
+      "sha256": "8af10771231f76b81f0f50599db2823c60c5caf94271b846e69f6d496d812754"
+    },
+    {
+      "path": "TESTAR_REDUNDANCIA.md",
+      "size": 3018,
+      "sha256": "a82bffdf269e4954d80abb4bf176d4ac458cdb5401ecfe064226e496fb44917e"
+    },
+    {
+      "path": "testar_smtp.py",
+      "size": 6788,
+      "sha256": "a62ce34825c319d0c07e935b9b9080621cef718efc5013197c7199e19f9c07a0"
+    },
+    {
+      "path": "TESTE_APLICACAO.md",
+      "size": 1742,
+      "sha256": "15581037477d6dc206291b4d1ca2064c3573a1d192899bec8f6e47cde1c7b13a"
+    },
+    {
+      "path": "TESTE_VERIFICACAO.ps1",
+      "size": 1574,
+      "sha256": "0a0bdd82d62cb479fb79d4ac41f26cdb21d6e2265ec18cd47b37c52371b54b17"
+    },
+    {
+      "path": "TODAS_FUNCOES_COMPLETAS.ahk",
+      "size": 16395,
+      "sha256": "55063d7148cdb4c5b2bd85c68b675b0495a02cd359aac096bd5a9633f73dae94"
+    },
+    {
+      "path": "VERIFICACAO_INTERNET_AHK.md",
+      "size": 3039,
+      "sha256": "94acf05b1b9e75ad506c5d209ef1c6c1c81f860c487e9d6934046e57c5d8f00b"
+    },
+    {
+      "path": "verificar_dados_mysql.py",
+      "size": 3571,
+      "sha256": "c2a7f4e39da0b3edac14946aacf41901ef1947fc6133e433cb2f08c7cb82674a"
+    },
+    {
+      "path": "verificar_email_usuario.py",
+      "size": 3963,
+      "sha256": "7a2dc0ca3e44858615ef0350decb611d2b90965cd9e5f7125c2a9947d0f5a4ec"
+    },
+    {
+      "path": "verificar_licenca_sergio.py",
+      "size": 3644,
+      "sha256": "c41a6f6d99b8707dd14adca8de7a2a6ed7120bf499a52389f5fecc11a8e8daea"
+    },
+    {
+      "path": "VERIFICAR_SERVIDORES.ps1",
+      "size": 3902,
+      "sha256": "813eaaa6009a17fd4c35bd83fbdd56bb54cd548063202d879c1137d283fec974"
+    },
+    {
+      "path": "video0_optimized.mp4",
+      "size": 4495489,
+      "sha256": "aee24abeb5c6053de254fafd9260d45f560a1e4227767057277be8246bd26082"
+    },
+    {
+      "path": "video1_optimized.mp4",
+      "size": 4903744,
+      "sha256": "068c35d962fa80915f27288f5d1f18d0b23fd1304447ef7b80c89a86c7324506"
+    },
+    {
+      "path": "video2_optimized.mp4",
+      "size": 5244020,
+      "sha256": "80f262ff699dcdb52d40cd54ed3b7702296ec127f2d48df13f1dae4f4d8f36c1"
+    },
+    {
+      "path": ".firebase/hosting.ZnJvbnRlbmRcZGlzdA.cache",
+      "size": 387,
+      "sha256": "5d444fe3198bd0605bbf3fd4cade8f23b388d47aeb13e632e19f23ec77cc3d98"
+    },
+    {
+      "path": "ahk-client/license_token.json",
+      "size": 1245,
+      "sha256": "d339c5551beeaf0c23f37fe6ae33a09866a4b421060550958d315f91eb4d41d3"
+    },
+    {
+      "path": "ahk-client/SOLUCAO_COM_REDUNDANCIA.ahk",
+      "size": 46662,
+      "sha256": "94bacb0610e13496e79e93d86686b95de2c953450bad399a293c3531b13fd902"
+    },
+    {
+      "path": "api/.env",
+      "size": 3947,
+      "sha256": "6bdfdc414a7124e3a1a58b061e7f628906cb04eec5e34153c1d2aef8f23aeab2"
+    },
+    {
+      "path": "api/.gitignore",
+      "size": 462,
+      "sha256": "a2e5fb4b1b2fd64c389be82e7116aea53d9ec907bbe6ccef853895e20bf3e878"
+    },
+    {
+      "path": "api/app.py",
+      "size": 75137,
+      "sha256": "c3dab75f23c8be95d5508b9eab28dca1ded37e65172ba47280e20b99ca2fb11c"
+    },
+    {
+      "path": "api/config.py",
+      "size": 5373,
+      "sha256": "cd8c46b5bd1abd9c9795e10867a5016190d26919896d0aeac6ed298ed6bd12d5"
+    },
+    {
+      "path": "api/CONFIGURACAO_ASSINATURA_RSA.md",
+      "size": 2029,
+      "sha256": "48b1b45cec9511af69d4f27403c3569428ccb0eeaffa889375043abf88d7dc39"
+    },
+    {
+      "path": "api/CONFIGURACAO_EMAIL.md",
+      "size": 3968,
+      "sha256": "3891e7468f062b6f1e674eb79b4cc250984869bc0f3aca51f76415e9588afc3c"
+    },
+    {
+      "path": "api/CONFIGURACAO_IP_REAL.md",
+      "size": 4082,
+      "sha256": "ca64a300250a11f989b529c4b7765e74b3fed302a87f8be5a094db55d94333de"
+    },
+    {
+      "path": "api/db.py",
+      "size": 17932,
+      "sha256": "cb8ee995372a07c2843d04ffe8f7cb858bbbe8f53160b7fc8bc353714d2dde93"
+    },
+    {
+      "path": "api/email_service.py",
+      "size": 21115,
+      "sha256": "8a085b73898b79dea84118fcadd636e0ead8c3e89b9492f5b1a2dbd6a539a4d3"
+    },
+    {
+      "path": "api/gunicorn.conf.py",
+      "size": 378,
+      "sha256": "d1fd4ce84bc731440da65e17d254d45a6a69931bf8cc470694c17fa4b4f6c1e3"
+    },
+    {
+      "path": "api/license.db",
+      "size": 77824,
+      "sha256": "e78c49ee250b3bddcac895eba41e31a76d6ceb2c2f5925c67996ce5ea1068946"
+    },
+    {
+      "path": "api/license_service.py",
+      "size": 10940,
+      "sha256": "81d36665e8f39e04694e37c20734a209415ac3c646674a1f6cc5b1226da2a5ec"
+    },
+    {
+      "path": "api/limpar_banco.py",
+      "size": 2360,
+      "sha256": "9c71b455bd3cff09944865d33d539a8d4836a62b70b2f2c368c490c302a217bd"
+    },
+    {
+      "path": "api/local_api_restart.log",
+      "size": 1227,
+      "sha256": "8bbc8d0081eccf033dd09067b0879c3ff3638c1c6fbdc2de8789945ab96aa6e6"
+    },
+    {
+      "path": "api/requirements.txt",
+      "size": 174,
+      "sha256": "43ced1547e5b67f316c7f8d35143b002c50688b3d67f98269e5ed6406b184ad4"
+    },
+    {
+      "path": "api/seed_license.py",
+      "size": 828,
+      "sha256": "e12754f050b53e0a5f6eaa08e8058fa68f34f21f94029965f75a474395693cf1"
+    },
+    {
+      "path": "cs-client/LicClient.csproj",
+      "size": 288,
+      "sha256": "56aed5e82db6b6650e56c3e1a162f60213af670a98c08289e1dee46cce89b177"
+    },
+    {
+      "path": "cs-client/Program.cs",
+      "size": 6842,
+      "sha256": "614c226e8481887600048895bacb6f14572cfd5bc22c04eac1506562f8c90146"
+    },
+    {
+      "path": "docs/api.md",
+      "size": 4476,
+      "sha256": "8d6c47ce2fd3af54128100c009d95a27ea37afbd7c3e833d412cf387b0062e8e"
+    },
+    {
+      "path": "docs/COMO_ALTERAR_SERVIDORES.md",
+      "size": 3944,
+      "sha256": "45f087d3c34ad8d283c8a081b4cc2055a75c654ec18d768b43f0744840a071c4"
+    },
+    {
+      "path": "docs/GUIA_RAPIDO_SERVIDORES_DINAMICOS.md",
+      "size": 4660,
+      "sha256": "aa826d5378fdcb6d43a59067e7992612b90b9f53281c6debb241ee587a74f04a"
+    },
+    {
+      "path": "docs/install.md",
+      "size": 4988,
+      "sha256": "584f58b9b33cdf67e65618c919d87fb7da6d7e0a32dd170f36d51d24499cfe89"
+    },
+    {
+      "path": "docs/SISTEMA_SERVIDORES_DINAMICOS.md",
+      "size": 6183,
+      "sha256": "50ce1691e2e47c348072bba27b1a6ffb1c43cf134f4781faa9a822bca5ae01f8"
+    },
+    {
+      "path": "frontend/.env",
+      "size": 44,
+      "sha256": "470757b6a98dbd80a2a33bf0731337f3309f96f10ee6b5b125a1e1f6ab989b81"
+    },
+    {
+      "path": "frontend/.env.development",
+      "size": 43,
+      "sha256": "6aa256ecf823f6fd8c9082ac75a69e33e310adcd3c2a03b5c67e53a755484d7d"
+    },
+    {
+      "path": "frontend/.env.example",
+      "size": 163,
+      "sha256": "c49d0d1fe20982f5e51a867dbb3dfe1f1c13a46d027ff1664c5439382dded1b8"
+    },
+    {
+      "path": "frontend/.env.production",
+      "size": 47,
+      "sha256": "2be53c531e802a31ecd52d7ae51f1093c05fdb4318935b1379a7054538803131"
+    },
+    {
+      "path": "frontend/.firebaserc",
+      "size": 65,
+      "sha256": "de1be605d5ed205d6959c84d6b4c853bb8b41edc14b5558937a2450a93739fcf"
+    },
+    {
+      "path": "frontend/.gitignore",
+      "size": 253,
+      "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8"
+    },
+    {
+      "path": "frontend/firebase.json",
+      "size": 234,
+      "sha256": "40cb9845ed670e185bdc382366f0c5cb8f0260361cc4d3ae3ec7d78edc52ce70"
+    },
+    {
+      "path": "frontend/GERAR_FAVICONS.md",
+      "size": 4194,
+      "sha256": "27029771ecce1cbd92b9956efd9aa06ea6a4851cd72c53b19cf231e9ca90b6d4"
+    },
+    {
+      "path": "frontend/gerar_favicons.ps1",
+      "size": 3125,
+      "sha256": "1f84c1b3f08b9e33ddfc68776f7b8fd71ef4e9b52bd4c57112412efd085c8e89"
+    },
+    {
+      "path": "frontend/gerar_favicons.py",
+      "size": 3560,
+      "sha256": "ddb41e573768d30477619e1f037b91bdaa500d4954681e4d7c36f49376f010e9"
+    },
+    {
+      "path": "frontend/index.html",
+      "size": 903,
+      "sha256": "948f416f77f53408c41e69767ee4aeca0f6c9dffed2e0f7fda6fd91f9bc8fc1a"
+    },
+    {
+      "path": "frontend/OTIMIZACOES_PERFORMANCE.md",
+      "size": 4521,
+      "sha256": "1012a947306aebcbc0c146ae05684e3e62cf834ec981d9ce43a82ebff36968d2"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "size": 33200,
+      "sha256": "35e3843fbb0d670f25c0718396205610cfd24312399747fbf374db20ca3a69a3"
+    },
+    {
+      "path": "frontend/package.json",
+      "size": 259,
+      "sha256": "b6b6668637936f96e2ca0ee37d241883e980edccb71265f71970bcdde985cc7f"
+    },
+    {
+      "path": "frontend/SECURITY_CVE-2025-55182.md",
+      "size": 1500,
+      "sha256": "f36173e3843ec91393e5fb76fe1183b5ddfd50009e8896b17e12299a0e6979ea"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "size": 637,
+      "sha256": "f1918195c1483e8872ea1087b4d6f195b967dffe295719623531995639564d42"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "size": 189,
+      "sha256": "2bcb6d2f47d718b7573f6542791cf3d91dda050b4090953d9d7d08cbcc9746be"
+    },
+    {
+      "path": "frontend/.firebase/hosting.ZGlzdA.cache",
+      "size": 1539,
+      "sha256": "3004fec72fa23bd306d1247b20b319c5a3fd4b7b2490e40ad8259752f69b12c8"
+    },
+    {
+      "path": "frontend/dist/apple-touch-icon.png",
+      "size": 48359,
+      "sha256": "cd7208c8a996a78c903a924e40f27043f7602f4e065625f7572ecbaef34de777"
+    },
+    {
+      "path": "frontend/dist/favicon-16x16.png",
+      "size": 1001,
+      "sha256": "3c42fa279e5e932bd7c16f9feb52aa8e2dc590794d1f6b45763948dbc7af714b"
+    },
+    {
+      "path": "frontend/dist/favicon-32x32.png",
+      "size": 3105,
+      "sha256": "5279b4f2346c827c2305849b37c3c2f0616a9b2a6c1b2a8048172eea0d93d48f"
+    },
+    {
+      "path": "frontend/dist/favicon.ico",
+      "size": 1783,
+      "sha256": "d49f141814d49aac50223db95e1c06ed5b46fc6724ba485ed006e1f59d17353e"
+    },
+    {
+      "path": "frontend/dist/icon-192.png",
+      "size": 97404,
+      "sha256": "c8cd0ca0a2a0cfb6b14061963013ef98ce4a50fe181759321deeb5e1ba941255"
+    },
+    {
+      "path": "frontend/dist/icon-512.png",
+      "size": 509268,
+      "sha256": "c2327df24c03429bfe560eb363f2c235e4a751ea4ef2596f8098d27d73c422cd"
+    },
+    {
+      "path": "frontend/dist/img0.jpg",
+      "size": 187673,
+      "sha256": "4a2941b0ed8adc89488b4a1bc5f5b72b1f0cea46d5e87f0793d073fc6e6d1986"
+    },
+    {
+      "path": "frontend/dist/index.html",
+      "size": 1002,
+      "sha256": "d8491e40bc1f74caafa5b44a47d4adc7a4969db38f8fe6393fdd71c2ec9d12c4"
+    },
+    {
+      "path": "frontend/dist/manifest.json",
+      "size": 602,
+      "sha256": "f3e7ee688f53fc732158d8eedbd860f59515485d7df7d55cb5418543dc30f1df"
+    },
+    {
+      "path": "frontend/dist/mg1.jpg",
+      "size": 171997,
+      "sha256": "fbea8a354bc18329bc4828a0f29181c7387cee79775894a1805096c22401f631"
+    },
+    {
+      "path": "frontend/dist/mg2.jpg",
+      "size": 223475,
+      "sha256": "742e922152f4934fa25fa8eb75c2c6cb44380ac23b29f5d180a015f6cc127784"
+    },
+    {
+      "path": "frontend/dist/video0_optimized.mp4",
+      "size": 4495489,
+      "sha256": "aee24abeb5c6053de254fafd9260d45f560a1e4227767057277be8246bd26082"
+    },
+    {
+      "path": "frontend/dist/video1_optimized.mp4",
+      "size": 4903744,
+      "sha256": "068c35d962fa80915f27288f5d1f18d0b23fd1304447ef7b80c89a86c7324506"
+    },
+    {
+      "path": "frontend/dist/video2_optimized.mp4",
+      "size": 5244020,
+      "sha256": "80f262ff699dcdb52d40cd54ed3b7702296ec127f2d48df13f1dae4f4d8f36c1"
+    },
+    {
+      "path": "frontend/dist/assets/index-DriwIkSi.css",
+      "size": 30152,
+      "sha256": "cc07bc2a5074b8f3c689a674bb6307636e3abbf0df3f7b14ab8c146e0637f8a9"
+    },
+    {
+      "path": "frontend/dist/assets/index-ia5S9jLZ.js",
+      "size": 67353,
+      "sha256": "c3eca4e5b28f9ec7c4dfb6b8838bbe74974381b02e2b11339715e26dc96901de"
+    },
+    {
+      "path": "frontend/public/apple-touch-icon.png",
+      "size": 48359,
+      "sha256": "cd7208c8a996a78c903a924e40f27043f7602f4e065625f7572ecbaef34de777"
+    },
+    {
+      "path": "frontend/public/favicon-16x16.png",
+      "size": 1001,
+      "sha256": "3c42fa279e5e932bd7c16f9feb52aa8e2dc590794d1f6b45763948dbc7af714b"
+    },
+    {
+      "path": "frontend/public/favicon-32x32.png",
+      "size": 3105,
+      "sha256": "5279b4f2346c827c2305849b37c3c2f0616a9b2a6c1b2a8048172eea0d93d48f"
+    },
+    {
+      "path": "frontend/public/favicon.ico",
+      "size": 1029,
+      "sha256": "016be94ad6d01a65c4c07ed578bc60f5a3b4b17cf32c672f386b9f7fbe641e73"
+    },
+    {
+      "path": "frontend/public/icon-192.png",
+      "size": 53845,
+      "sha256": "c5bff8d5039b64b158d3e133f2c034d469f26956b905d5a8be8c691aadfa1f80"
+    },
+    {
+      "path": "frontend/public/icon-512.png",
+      "size": 282770,
+      "sha256": "eee1146906f50fecd996fa02e5c5a7614b02b50f48b866588f51a95f382db8f1"
+    },
+    {
+      "path": "frontend/public/img0.jpg",
+      "size": 187673,
+      "sha256": "4a2941b0ed8adc89488b4a1bc5f5b72b1f0cea46d5e87f0793d073fc6e6d1986"
+    },
+    {
+      "path": "frontend/public/manifest.json",
+      "size": 602,
+      "sha256": "f3e7ee688f53fc732158d8eedbd860f59515485d7df7d55cb5418543dc30f1df"
+    },
+    {
+      "path": "frontend/public/mg1.jpg",
+      "size": 171997,
+      "sha256": "fbea8a354bc18329bc4828a0f29181c7387cee79775894a1805096c22401f631"
+    },
+    {
+      "path": "frontend/public/mg2.jpg",
+      "size": 223475,
+      "sha256": "742e922152f4934fa25fa8eb75c2c6cb44380ac23b29f5d180a015f6cc127784"
+    },
+    {
+      "path": "frontend/public/video0_optimized.mp4",
+      "size": 4495489,
+      "sha256": "aee24abeb5c6053de254fafd9260d45f560a1e4227767057277be8246bd26082"
+    },
+    {
+      "path": "frontend/public/video1_optimized.mp4",
+      "size": 4903744,
+      "sha256": "068c35d962fa80915f27288f5d1f18d0b23fd1304447ef7b80c89a86c7324506"
+    },
+    {
+      "path": "frontend/public/video2_optimized.mp4",
+      "size": 5244020,
+      "sha256": "80f262ff699dcdb52d40cd54ed3b7702296ec127f2d48df13f1dae4f4d8f36c1"
+    },
+    {
+      "path": "frontend/src/counter.ts",
+      "size": 274,
+      "sha256": "7580ce935ad5fd8f5598ee53533fbddbd5d34e5aaf6cfbb7f81f3ef1969bf4e3"
+    },
+    {
+      "path": "frontend/src/main.ts",
+      "size": 105411,
+      "sha256": "f973b6295d7ad4cb0ea0540ae6787c8a4c81c85807248a6038c3e6a99aae89ef"
+    },
+    {
+      "path": "frontend/src/style.css",
+      "size": 39112,
+      "sha256": "11c54188a8b88bfcc840e37d3f59400e189d2e6275aedda9b430f94182fe768c"
+    },
+    {
+      "path": "frontend/src/typescript.svg",
+      "size": 1435,
+      "sha256": "f6ead1af17acc3f55ad857f3bc936df8754281e2932c1b472dbb9b36ab873f1c"
+    }
+  ],
+  "comparison": [
+    {
+      "folder": "protecao_backup_pre_correcao_20261108",
+      "files": {
+        "api/app.py": {
+          "size": 73724,
+          "sha256": "bd5794e1a049fd6dc8960baadaed2b6f01dbb9db56aeb4ab8faf2ccab299962f",
+          "different_from_active_before_migration": true
+        },
+        "api/db.py": {
+          "size": 17051,
+          "sha256": "2e485952f035a3988bfd12484db4112785151bf8cae9741947fb73a31a0c2719",
+          "different_from_active_before_migration": true
+        },
+        "api/config.py": {
+          "size": 5386,
+          "sha256": "61ed3bbcf953ccc161e02f743fe288bce0353efc477db678bed9d98e04c4810c",
+          "different_from_active_before_migration": true
+        },
+        "api/license_service.py": {
+          "size": 10555,
+          "sha256": "846bcf90c214c1ba10d1234b3365d7a980b19cafad520c77ea14690285539e7a",
+          "different_from_active_before_migration": true
+        },
+        "ahk-client/SOLUCAO_COM_REDUNDANCIA.ahk": {
+          "size": 43329,
+          "sha256": "74d42e26015fc734537cba460a5437a85c7981db8f613f145ea8a324187c5540",
+          "different_from_active_before_migration": true
+        }
+      }
+    },
+    {
+      "folder": "protecao_backup_20261108_164503",
+      "files": {
+        "api/app.py": {
+          "size": 73724,
+          "sha256": "bd5794e1a049fd6dc8960baadaed2b6f01dbb9db56aeb4ab8faf2ccab299962f",
+          "different_from_active_before_migration": true
+        },
+        "api/db.py": {
+          "size": 17051,
+          "sha256": "2e485952f035a3988bfd12484db4112785151bf8cae9741947fb73a31a0c2719",
+          "different_from_active_before_migration": true
+        },
+        "api/config.py": {
+          "size": 5386,
+          "sha256": "61ed3bbcf953ccc161e02f743fe288bce0353efc477db678bed9d98e04c4810c",
+          "different_from_active_before_migration": true
+        },
+        "api/license_service.py": {
+          "size": 10555,
+          "sha256": "846bcf90c214c1ba10d1234b3365d7a980b19cafad520c77ea14690285539e7a",
+          "different_from_active_before_migration": true
+        },
+        "ahk-client/SOLUCAO_COM_REDUNDANCIA.ahk": {
+          "size": 43329,
+          "sha256": "74d42e26015fc734537cba460a5437a85c7981db8f613f145ea8a324187c5540",
+          "different_from_active_before_migration": true
+        }
+      }
+    },
+    {
+      "folder": "protecao_backup_20261107_233952",
+      "files": {
+        "api/app.py": {
+          "size": 72003,
+          "sha256": "578c88fb2d21e78af152aafb5174cc77a68801ddeed316c13ad1694933162948",
+          "different_from_active_before_migration": true
+        },
+        "api/db.py": {
+          "size": 16962,
+          "sha256": "6f21a01a7fba91ede2f3d2a2e7032f5bd4055408e43edc884e442e92da0778b1",
+          "different_from_active_before_migration": true
+        },
+        "api/config.py": {
+          "size": 5676,
+          "sha256": "be50ff55760d37095db36b1ec95799ce5ffd3bff9919580ebfaeedb2715e880f",
+          "different_from_active_before_migration": true
+        },
+        "api/license_service.py": {
+          "size": 10555,
+          "sha256": "846bcf90c214c1ba10d1234b3365d7a980b19cafad520c77ea14690285539e7a",
+          "different_from_active_before_migration": true
+        },
+        "ahk-client/SOLUCAO_COM_REDUNDANCIA.ahk": {
+          "size": 42244,
+          "sha256": "5b2a7382bf14cc9bceee41beabd0457613f9b97a7d365c5ff215d9c94de11b4b",
+          "different_from_active_before_migration": true
+        }
+      }
+    },
+    {
+      "folder": "protecao_backup_20261107_232832",
+      "files": {
+        "api/app.py": {
+          "size": 72003,
+          "sha256": "578c88fb2d21e78af152aafb5174cc77a68801ddeed316c13ad1694933162948",
+          "different_from_active_before_migration": true
+        },
+        "api/db.py": {
+          "size": 16962,
+          "sha256": "6f21a01a7fba91ede2f3d2a2e7032f5bd4055408e43edc884e442e92da0778b1",
+          "different_from_active_before_migration": true
+        },
+        "api/config.py": {
+          "size": 5676,
+          "sha256": "be50ff55760d37095db36b1ec95799ce5ffd3bff9919580ebfaeedb2715e880f",
+          "different_from_active_before_migration": true
+        },
+        "api/license_service.py": {
+          "size": 10555,
+          "sha256": "846bcf90c214c1ba10d1234b3365d7a980b19cafad520c77ea14690285539e7a",
+          "different_from_active_before_migration": true
+        },
+        "ahk-client/SOLUCAO_COM_REDUNDANCIA.ahk": {
+          "size": 42244,
+          "sha256": "5b2a7382bf14cc9bceee41beabd0457613f9b97a7d365c5ff215d9c94de11b4b",
+          "different_from_active_before_migration": true
+        }
+      }
+    },
+    {
+      "folder": "licence-api-rsa",
+      "files": {
+        "api/app.py": {
+          "size": 73994,
+          "sha256": "1825d519f8fb2c27fe685402524d553d97f374443c0641cbff95b9d682cb7731",
+          "different_from_active_before_migration": true
+        },
+        "api/db.py": {
+          "size": 17810,
+          "sha256": "3757cfb4b349011c32cdf884d5d554babfa5792280e2758e75138ef85ff6f7de",
+          "different_from_active_before_migration": true
+        },
+        "api/config.py": {
+          "size": 6021,
+          "sha256": "35f25b8aae4cc638959af4b0af6f09630971ac4e26a70747f655921066d37f51",
+          "different_from_active_before_migration": true
+        },
+        "api/license_service.py": {
+          "size": 10887,
+          "sha256": "389a06300b24686092cc8dda0a6ae9d521e928204fc10d97dc90b6b158c95298",
+          "different_from_active_before_migration": true
+        },
+        "ahk-client/SOLUCAO_COM_REDUNDANCIA.ahk": {
+          "size": 44411,
+          "sha256": "cc0b0f661831658a1abbcdf2e811851806b44e03a5edaecc444a68f9741ad36c",
+          "different_from_active_before_migration": true
+        }
+      }
+    }
+  ],
+  "modified_original_files": [
+    ".gitignore",
+    "CONFIGURAR_MYSQL.md",
+    "CONFIGURAR_MYSQL_LOCAL.md",
+    "CONFIGURAR_MYSQL_LOCAL.ps1",
+    "DEPLOY_RENDER_ATUALIZADO.md",
+    "env.example",
+    "EXPLICACAO_BANCO_DADOS.md",
+    "GUIA_DEPLOY_MYSQL.md",
+    "GUIA_DEPLOY_RENDER.md",
+    "GUIA_REDUNDANCIA_DB.md",
+    "iniciar-backend.ps1",
+    "README.md",
+    "SINCRONIZAR_BANCO_LOCAL_RENDER.md",
+    "api/.env",
+    "api/config.py",
+    "api/CONFIGURACAO_ASSINATURA_RSA.md",
+    "api/db.py"
+  ],
+  "new_files": [
+    "compose.yaml",
+    ".dockerignore",
+    "api/.env.example",
+    "scripts/mysql_local.py",
+    "scripts/validar_mysql_local.py",
+    "inventario_migracao_mysql.json",
+    "RELATORIO_MIGRACAO_MYSQL_DOCKER.md"
+  ]
+}

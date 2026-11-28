@@ -4,13 +4,17 @@ import hmac
 import json
 import base64
 import logging
-from functools import wraps
+import os
+from pathlib import Path
+from functools import wraps, lru_cache
 
+from cryptography.exceptions import UnsupportedAlgorithm
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from flask import Flask, request, jsonify, g
 from flask_cors import CORS
 
 import config
-from license_signing import sign_payload
 from db import get_conn, get_cursor, USE_MYSQL
 from license_service import (
     fetch_device,
@@ -59,6 +63,46 @@ CORS(
 
 def json_response(payload, status=200):
     return jsonify(payload), status
+
+
+@lru_cache(maxsize=1)
+def _load_license_signing_key():
+    """Load the offline-token RSA key from a PEM/B64 environment value or secret file."""
+    pem = os.getenv("LICENSE_SIGNING_PRIVATE_KEY_PEM", "").replace("\\n", "\n").strip()
+    if not pem:
+        key_b64 = os.getenv("LICENSE_SIGNING_PRIVATE_KEY_B64", "").strip()
+        if key_b64:
+            try:
+                pem = base64.b64decode(key_b64, validate=True).decode("utf-8").strip()
+            except (ValueError, UnicodeDecodeError) as exc:
+                raise RuntimeError("Chave privada RSA de licenças em Base64 inválida") from exc
+    if not pem:
+        key_path = Path(os.getenv(
+            "LICENSE_SIGNING_PRIVATE_KEY_FILE",
+            "/etc/secrets/license_signing_private.pem",
+        ))
+        try:
+            pem = key_path.read_text(encoding="utf-8").strip()
+        except OSError as exc:
+            raise RuntimeError("Chave privada RSA de licenças não configurada") from exc
+
+    try:
+        key = serialization.load_pem_private_key(pem.encode("utf-8"), password=None)
+    except (TypeError, ValueError, UnsupportedAlgorithm) as exc:
+        raise RuntimeError("Chave privada RSA de licenças inválida") from exc
+    if not isinstance(key, rsa.RSAPrivateKey) or key.key_size < 2048:
+        raise RuntimeError("A chave de assinatura precisa ser RSA com pelo menos 2048 bits")
+    return key
+
+
+def _sign_offline_license_token(payload_raw: str) -> str:
+    key = _load_license_signing_key()
+    signature = key.sign(
+        payload_raw.encode("utf-8"),
+        padding.PKCS1v15(),
+        hashes.SHA256(),
+    )
+    return base64.b64encode(signature).decode("ascii")
 
 
 def _admin_hash_password(raw: str) -> str:
@@ -226,8 +270,17 @@ def verify():
         return json_response({"allow": False, "msg": "Parâmetros ausentes."}, 400)
 
     # API key
-    if config.REQUIRE_API_KEY and config.API_KEY:
-        if api_key_qs != config.API_KEY and api_key_hdr != config.API_KEY:
+    if config.REQUIRE_API_KEY:
+        configured_api_key = (config.API_KEY or "").strip()
+        if not configured_api_key:
+            logger.error("VERIFY: REQUIRE_API_KEY está ativo, mas API_KEY não foi configurada")
+            return json_response({"allow": False, "msg": "Autenticação indisponível no servidor."}, 503)
+        key_matches = (
+            bool(api_key_hdr) and hmac.compare_digest(api_key_hdr, configured_api_key)
+        ) or (
+            bool(api_key_qs) and hmac.compare_digest(api_key_qs, configured_api_key)
+        )
+        if not key_matches:
             logger.warning(f"VERIFY: API key inválida - qs={bool(api_key_qs)}, hdr={bool(api_key_hdr)}")
             return json_response({"allow": False, "msg": "API key inválida."}, 403)
 
@@ -343,32 +396,36 @@ def verify():
 
     config_payload = build_config_payload(device, effective_end)
 
-    # Token offline assinado com RSA-SHA256. A chave privada existe somente no servidor.
-    # A chave privada vem do Secret File do Render; o módulo de assinatura também
-    # aceita a variável Base64 antiga durante a migração.
-    license_payload = {
-        "device_id": id_,
-        "license_type": device.get("license_type"),
-        "status": device.get("status"),
-        "issued_at": now_utc.isoformat(),
-        "expires_at": effective_end,
-        "features": config_payload.get("features", []),
-    }
-    payload_raw = json.dumps(license_payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    payload_b64 = base64.b64encode(payload_raw.encode("utf-8")).decode("ascii")
-    try:
-        signature = sign_payload(payload_raw) if allow else None
-    except RuntimeError:
-        logger.exception("VERIFY: arquivo da chave RSA offline inválido ou inacessível")
-        return json_response({
-            "allow": False,
-            "msg": "Assinatura offline indisponível no servidor.",
-            "config": config_payload,
-            "license_token": None,
-        }, 503)
-
+    # Offline tokens use an asymmetric signature: only the API has the private key.
+    # Do not issue a token for a denied, expired, blocked, or cloned license.
     license_token = None
-    if signature:
+    if allow:
+        license_payload = {
+            "device_id": id_,
+            "license_type": device.get("license_type"),
+            "status": device.get("status"),
+            "issued_at": now_utc.isoformat(),
+            "expires_at": effective_end,
+            "features": config_payload.get("features", []),
+        }
+        payload_raw = json.dumps(
+            license_payload,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        payload_b64 = base64.b64encode(payload_raw.encode("utf-8")).decode("ascii")
+        try:
+            signature = _sign_offline_license_token(payload_raw)
+        except RuntimeError:
+            logger.exception("VERIFY: chave RSA de assinatura offline indisponível")
+            return json_response({
+                "allow": False,
+                "msg": "Assinatura offline indisponível no servidor.",
+                "config": config_payload,
+                "license_token": None,
+            }, 503)
+
         license_token = {
             "algorithm": "RSA-SHA256",
             "signature_alg": "RSA-SHA256",
@@ -377,8 +434,6 @@ def verify():
             "payload_b64": payload_b64,
             "signature": signature,
         }
-    elif allow:
-        logger.error("VERIFY: token offline não emitido; configure o Secret File RSA no serviço.")
 
     response_payload = {
         "allow": allow,
@@ -1734,10 +1789,10 @@ if __name__ == "__main__":
     # Suporta variável de ambiente PORT (para Railway, Render, Fly.io, etc.)
     import os
     port = int(os.environ.get("PORT", 5000))
-    debug_mode = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
+    debug_mode = os.environ.get("FLASK_ENV", "development") != "production"
     
     # Em produção, use gunicorn/uwsgi + nginx e debug=False
-    app.run(host="0.0.0.0", port=port, debug=debug_mode)
+    app.run(host=os.environ.get("API_HOST", "0.0.0.0"), port=port, debug=debug_mode)
 
 
 
