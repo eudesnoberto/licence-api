@@ -158,6 +158,11 @@ def get_client_ip() -> str:
     3. X-Real-IP
     4. request.remote_addr (já processado pelo ProxyFix)
     """
+    from proxy_identity import verified_client_ip
+    proxy_ip = verified_client_ip(request.headers, config.SHARED_SECRET)
+    if proxy_ip:
+        return proxy_ip
+
     # Cloudflare real envia o IP neste header
     cf_ip = request.headers.get("CF-Connecting-IP", "").strip()
     if cf_ip and cf_ip != "127.0.0.1":

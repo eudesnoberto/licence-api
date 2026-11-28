@@ -1,4 +1,4 @@
-# Dockerfile para Koyeb
+# API HTTP de encaminhamento no Render
 FROM python:3.11-slim
 
 WORKDIR /app
@@ -15,10 +15,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copiar código da aplicação
 COPY api/ .
 
-# Expor porta (Koyeb usa variável PORT)
+# Porta HTTP do serviço; Render pode sobrescrever PORT
 ENV PORT=8000
 EXPOSE $PORT
 
 # Comando para iniciar
-CMD python app.py
+CMD ["gunicorn", "--config", "gunicorn.conf.py", "render_wsgi:app"]
 

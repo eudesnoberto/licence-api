@@ -11,3 +11,7 @@ backups
 **/*.pem
 **/*.key
 **/__pycache__
+**/*.log
+**/*.pid
+**/license_token.json
+**/device.id

@@ -317,3 +317,26 @@ ambiente reais, bancos, dumps, tokens de licença e chaves privadas ficam locais
 O componente WinHTTP.WinHTTPRequest.5.1 usado pelo AHK também foi testado
 no hostname público e recebeu HTTP 200 com status ok, usando sua configuração
 padrão. O smoke test de leitura adaptado da branch atual passou no MySQL local.
+
+## Serviço Render em modo de encaminhamento
+
+Foi implementado render_wsgi:app como entrada do serviço Render. Em API_MODE=proxy,
+essa entrada carrega apenas o encaminhador HTTP, sem importar db.py ou config.py.
+Os parâmetros de banco antigos não são utilizados nesse modo.
+
+As chamadas seguem por HTTPS até mysqlpro.epr.app.br. O IP original é assinado
+com SHARED_SECRET e validado pela API local. Isso preserva a detecção de clones.
+Apenas o processo local conecta ao MySQL e emite tokens RSA. O serviço
+licence-api-chei.onrender.com depende do funcionamento da API e do túnel locais.
+
+Sete testes do proxy passaram, assim como a validação de identidade assinada,
+licenciamento e chamadas reais através do túnel. As instruções de implantação
+e a lista exata de variáveis estão em CONFIGURAR_RENDER_PROXY.md.
+A configuração do dashboard Render deve ser atualizada pelo proprietário.
+
+Os logs do serviço Render confirmaram runtime Docker e a execução antiga de
+python app.py. O Dockerfile foi atualizado para iniciar Gunicorn com
+render_wsgi:app. O bind usa 0.0.0.0 e a variável PORT do ambiente.
+O Blueprint também passou a declarar runtime Docker. A documentação
+CONFIGURAR_RENDER_PROXY.md contempla tanto Docker Command quanto a
+entrada alternativa para serviços Python nativos.

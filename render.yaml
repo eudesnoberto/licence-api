@@ -1,24 +1,13 @@
 services:
   - type: web
     name: licence-api
-    env: python
-    buildCommand: pip install -r api/requirements.txt
-    startCommand: cd api && gunicorn --config gunicorn.conf.py --bind 0.0.0.0:$PORT app:app
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /ping
     envVars:
-      - key: DB_TYPE
-        value: mysql
-      # ⚠️ IMPORTANTE: Configure estas variáveis no dashboard do Render
-      # Não commite credenciais no repositório!
-      # - key: MYSQL_HOST
-      #   value: SEU_HOST_AQUI
-      # - key: MYSQL_PORT
-      #   value: "3306"
-      # - key: MYSQL_DATABASE
-      #   value: SEU_DATABASE_AQUI
-      # - key: MYSQL_USER
-      #   value: SEU_USUARIO_AQUI
-      # - key: MYSQL_PASSWORD
-      #   value: SUA_SENHA_AQUI
-      - key: PYTHON_VERSION
-        value: 3.11.0
-
+      - key: API_MODE
+        value: proxy
+      - key: UPSTREAM_API_URL
+        value: https://mysqlpro.epr.app.br
+      - key: SHARED_SECRET
+        sync: false

@@ -47,6 +47,15 @@ def run():
     else:
         raise AssertionError("Importacao repetida aceita")
     from app import app, _load_license_signing_key
+    from proxy_identity import proxy_headers
+    from app import get_client_ip
+    signed = proxy_headers(config.SHARED_SECRET, "203.0.113.7")
+    with app.test_request_context(headers={**signed, "CF-Connecting-IP": "198.51.100.1"}):
+        assert get_client_ip() == "203.0.113.7"
+    signed["X-EPR-Proxy-Signature"] = "invalid"
+    with app.test_request_context(headers={**signed, "CF-Connecting-IP": "198.51.100.1"}):
+        assert get_client_ip() == "198.51.100.1"
+    print("PASS identidade autenticada do proxy; assinatura alterada recusada")
     key = _load_license_signing_key()
     ahk = (ROOT / "ahk-client/SOLUCAO_COM_REDUNDANCIA.ahk").read_text(encoding="utf-8-sig")
     modulus = int.from_bytes(base64.b64decode(re.search(r'<Modulus>([^<]+)</Modulus>', ahk)[1]), "big")
